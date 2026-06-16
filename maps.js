@@ -499,6 +499,44 @@ let maps = [
 			}
 		},
 	},
+        {
+	        //https://cartes.app/#16.16/50.633015/5.569473
+		name: "cartes.app",
+		category: MAIN_CATEGORY,
+		default_check: true,
+		domain: "cartes.app",
+		description: "French cool map",
+		getUrl(lat, lon, zoom) {
+			return "https://cartes.app/#" + zoom + "/" + lat + "/" + lon;
+		},
+		getLatLonZoom(url) {
+		    const match = url.match(
+		    /cartes\.app\/[^#]*#([0-9]+(?:\.[0-9]+)?)\/(-?[0-9]+(?:\.[0-9]+)?)\/(-?[0-9]+(?:\.[0-9]+)?)/);
+			if (match) {
+				const [, zoom, lat, lon] = match;
+				return [lat, lon, zoom];
+			}
+		},
+	},
+        {
+	        //https://cartes.app/#16.16/50.633015/5.569473
+	    name: "cartes.app (Transports)",
+		category: MAIN_CATEGORY,
+		default_check: true,
+		domain: "cartes.app",
+		description: "cartes.app Transport style",
+		getUrl(lat, lon, zoom) {
+			return "https://cartes.app/?style=transports#" + zoom + "/" + lat + "/" + lon;
+		},
+		getLatLonZoom(url) {
+		    const match = url.match(
+		    /cartes\.app\/[^#]*#([0-9]+(?:\.[0-9]+)?)\/(-?[0-9]+(?:\.[0-9]+)?)\/(-?[0-9]+(?:\.[0-9]+)?)/);
+			if (match) {
+				const [, zoom, lat, lon] = match;
+				return [lat, lon, zoom];
+			}
+		},
+	},
 	{
 		//https://stadiamaps.com/explore-the-map/#map=10.56/37.5697/126.9976
 		name: "Stadia Maps",
